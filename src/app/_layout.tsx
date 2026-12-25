@@ -14,6 +14,7 @@ export default function Layout() {
         }}>
         <Stack.Screen name="index" options={{ title: 'Concursos Disponiveis' }} />
         <Stack.Screen name="explore" options={{ title: 'Quiz' }} />
+         <Stack.Screen name="estudos" options={{ title: 'Estudos avulsos' }} />
       </Stack>
     </ThemeProvider>
   );

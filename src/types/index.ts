@@ -40,3 +40,21 @@ export type RelatorioQuiz = {
   porNatureza: Record<string, { acertos: number; erros: number; total: number }>;
   porMateria: Record<string, { acertos: number; erros: number; total: number }>;
 };
+
+
+export interface TopicoEstudo {
+  id: string;          // id local estável (string) para key no FlatList
+  titulo: string;      // "Regras gerais"
+  conteudo: string;    // texto markdown/plain (veremos renderização)
+}
+
+export interface Estudo {
+  id: string;
+  concursoId: string;
+  cargo: string;
+  nivel: string;
+  disciplina: string;  // "Português"
+  tema: string;        // "Acentuação"
+  ordem?: number;      // para ordenar temas (opcional)
+  topicos: TopicoEstudo[];
+}

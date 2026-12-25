@@ -440,6 +440,31 @@ ${/* Linha 3: distribuição por matéria — mesmo padrão */ ""}
         ))}
 
         <TouchableOpacity
+  disabled={!cargoSelecionado}
+  style={[styles.startBtn, { opacity: cargoSelecionado ? 1 : 0.5, backgroundColor: "#1f9d55" }]}
+  onPress={() =>
+   {
+    console.log("params: ", {
+      concursoId: concursoId!,
+      cargo: cargoSelecionado || "",
+      nivel: nivelSelecionado || "",
+    } )
+
+     router.push({
+      pathname: "/estudos",
+      params: {
+        concursoId: concursoId!,
+        cargo: cargoSelecionado || "",
+        nivel: nivelSelecionado || "",
+      },
+    })
+   }
+  }
+>
+  <Text style={styles.startBtnText}>📚 Estudos Avulsos</Text>
+</TouchableOpacity>
+
+        <TouchableOpacity
           disabled={!cargoSelecionado}
           style={[
             styles.startBtn,
