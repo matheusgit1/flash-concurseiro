@@ -10,6 +10,11 @@
     "ios": {
       "icon": "./assets/expo.icon"
     },
+    "splash": {
+      "image": "./assets/images/logo-glow.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -31,6 +36,19 @@
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/logo-glow.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "image": "./assets/images/splash-dark.png",
+            "backgroundColor": "#121212"
+          }
         }
       ]
     ],
