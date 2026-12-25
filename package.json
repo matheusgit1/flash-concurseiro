@@ -48,7 +48,10 @@
     "web": "expo start --web",
     "seed": "node src/scripts/seed-firebase.js",
     "lint": "expo lint",
-    "build:android": "eas build --platform android --profile production --clear-cache"
+    "build:android": "eas build --platform android --profile production --clear-cache",
+    "seed:concurso": "node src/scripts/seed-concurso.js",
+    "seed:conteudo": "node src/scripts/seed-conteudo.js",
+    "seed:conteudo:portugues": "node src/scripts/seed-conteudo.js receita-federal-2026 portugues/compreensao-interpretacao"
   },
   "private": true
 }

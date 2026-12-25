@@ -1,0 +1,14 @@
+{
+  "id": "receita-federal-2026",
+  "nome": "Receita Federal do Brasil 2026",
+  "ano": 2026,
+  "aberto": true,
+  "descricao": "Concurso para Auditor-Fiscal da Receita Federal do Brasil (RFB). Nível superior.",
+  "cargos": [
+    "Auditor-Fiscal"
+  ],
+  "niveis": [
+    "Superior"
+  ],
+  "createdAt": "2026-01-01T00:00:00.000Z"
+}

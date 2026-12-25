@@ -1,0 +1,95 @@
+{
+  "disciplina": "Língua Portuguesa",
+  "tema": "Compreensão e interpretação de textos",
+  "ordem": 1,
+  "perguntas": [
+    {
+      "id": "q1",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "enunciado": "Texto: 'A leitura é uma prática que exige do leitor a capacidade de inferir informações implícitas.' (adaptado). A ideia central do texto é:",
+      "alternativas": {
+        "A": "A leitura dispensa qualquer esforço cognitivo.",
+        "B": "A leitura requer do leitor ir além do que está explícito.",
+        "C": "A leitura se limita a decodificar palavras.",
+        "D": "A leitura é uma atividade puramente mecânica."
+      },
+      "respostaCorreta": "B",
+      "explicacao": "Inferir informações implícitas significa ir além do texto explícito — exatamente o que a alternativa B diz."
+    },
+    {
+      "id": "q2",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "enunciado": "Em 'Ele estudou muito, portanto foi aprovado', a conjunção 'portanto' estabelece relação de:",
+      "alternativas": {
+        "A": "Adição",
+        "B": "Oposição",
+        "C": "Conclusão",
+        "D": "Explicação"
+      },
+      "respostaCorreta": "C",
+      "explicacao": "'Portanto' é conjunção coordenativa conclusiva: introduz a conclusão do que foi dito."
+    },
+    {
+      "id": "q3",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "enunciado": "Assinale a alternativa em que há coesão referencial por substituição pronominal:",
+      "alternativas": {
+        "A": "João chegou. João estava cansado.",
+        "B": "João chegou. Ele estava cansado.",
+        "C": "João chegou. A chegada foi tranquila.",
+        "D": "João chegou. O cansaço era visível."
+      },
+      "respostaCorreta": "B",
+      "explicacao": "'Ele' retoma 'João' sem repetir o nome — é coesão referencial por substituição pronominal."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "f1",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "frente": "O que é inferência textual?",
+      "verso": "É a dedução de informações implícitas no texto, a partir de pistas linguísticas e do conhecimento prévio do leitor."
+    },
+    {
+      "id": "f2",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "frente": "Quais são os tipos de coesão textual?",
+      "verso": "Coesão referencial (retomada por pronomes, sinônimos, elipses) e coesão sequencial (conectivos, tempos verbais, ordenação)."
+    },
+    {
+      "id": "f3",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "frente": "Conjunção 'portanto' — qual relação?",
+      "verso": "Conclusão (conjunção coordenativa conclusiva)."
+    }
+  ],
+  "estudos": [
+    {
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "topicos": [
+        {
+          "id": "t1",
+          "titulo": "Tipos de leitura e finalidades",
+          "conteudo": "A leitura pode ser:\n\n- **Superficial**: apenas reconhecimento de palavras e ideias centrais explícitas.\n- **Analítica**: exige decompor o texto, identificar argumentos e estrutura.\n- **Inferencial**: requer deduzir informações implícitas, premissas e intenções.\n\nEm provas de concurso, a leitura inferencial é a mais cobrada — bancas adoram pedir 'o que se pode concluir do texto'."
+        },
+        {
+          "id": "t2",
+          "titulo": "Compreensão vs. interpretação",
+          "conteudo": "**Compreensão** é extrair o que o texto efetivamente diz (informações explícitas).\n\n**Interpretação** é ir além do que está dito (inferências, intenções, pressupostos).\n\nRegra de ouro em prova: se a questão pede 'o que o autor quis dizer', é interpretação; se pede 'segundo o texto', é compreensão."
+        },
+        {
+          "id": "t3",
+          "titulo": "Tipologia e gêneros textuais",
+          "conteudo": "Os tipos textuais clássicos:\n\n- **Narração**: conto, crônica, romance (há sequência de ações).\n- **Descrição**: retrato de algo/ser, com pausa temporal.\n- **Dissertação/argumentação**: defende um ponto de vista com argumentos.\n- **Exposição**: apresenta um tema de forma objetiva.\n- **Injunção**: instrui (receitas, manuais).\n\nGêneros são realizações concretas (notícia, e-mail, reportagem) — cada gênero pode mobilizar mais de um tipo."
+        }
+      ]
+    }
+  ]
+}

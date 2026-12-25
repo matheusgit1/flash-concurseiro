@@ -1,0 +1,143 @@
+{
+  "disciplina": "Língua Portuguesa",
+  "tema": "Tipos ou modos de organização textual",
+  "ordem": 2,
+  "perguntas": [
+    {
+      "id": "q1",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "enunciado": "Um texto que apresenta uma sequência de acontecimentos, com personagens, tempo e espaço, organiza-se predominantemente pelo modo:",
+      "alternativas": {
+        "A": "Descritivo",
+        "B": "Narrativo",
+        "C": "Dissertativo",
+        "D": "Injuntivo"
+      },
+      "respostaCorreta": "B",
+      "explicacao": "O modo narrativo se caracteriza pela sequência de ações (enredo), com personagens, tempo e espaço — é o caso de contos, crônicas e romances."
+    },
+    {
+      "id": "q2",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "enunciado": "Em um manual de instruções de uso de um equipamento, predomina o modo de organização textual:",
+      "alternativas": {
+        "A": "Narrativo",
+        "B": "Descritivo",
+        "C": "Injuntivo",
+        "D": "Expositivo"
+      },
+      "respostaCorreta": "C",
+      "explicacao": "O modo injuntivo (ou instrucional) orienta o leitor a executar ações — típico de manuais, receitas e regras de jogo."
+    },
+    {
+      "id": "q3",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "enunciado": "Assinale a alternativa que apresenta um texto predominantemente dissertativo-argumentativo:",
+      "alternativas": {
+        "A": "Era uma vez uma menina que morava no campo...",
+        "B": "A casa era amarela, com janelas azuis e um jardim florido.",
+        "C": "A redução da jornada de trabalho é necessária, pois aumenta a produtividade e melhora a qualidade de vida do trabalhador.",
+        "D": "Misture os ingredientes e leve ao forno por 30 minutos."
+      },
+      "respostaCorreta": "C",
+      "explicacao": "A alternativa C defende um ponto de vista com argumento (aumento de produtividade e qualidade de vida) — típico do dissertativo-argumentativo. A é narrativo, B descritivo, D injuntivo."
+    },
+    {
+      "id": "q4",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "enunciado": "Sobre os modos de organização textual, é correto afirmar que:",
+      "alternativas": {
+        "A": "Um texto só pode apresentar um único modo de organização.",
+        "B": "Os modos textuais são exclusivos de gêneros literários.",
+        "C": "Um mesmo texto pode combinar diferentes modos de organização.",
+        "D": "O modo descritivo se caracteriza pela sequência temporal de ações."
+      },
+      "respostaCorreta": "C",
+      "explicacao": "Os modos textuais podem se combinar em um mesmo texto — uma notícia, por exemplo, pode ter trechos narrativos, descritivos e expositivos. A descrição não tem sequência temporal (isso é da narração)."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "f1",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "frente": "Quais são os cinco modos de organização textual clássicos?",
+      "verso": "Narração, descrição, dissertação (expositiva ou argumentativa), exposição e injunção."
+    },
+    {
+      "id": "f2",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "frente": "Narração x Descrição — qual a diferença central?",
+      "verso": "Narração: sequência temporal de ações (enredo). Descrição: retrato de seres, objetos ou cenas, com pausa temporal — não há progressão de ações."
+    },
+    {
+      "id": "f3",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "frente": "Dissertativo-expositivo x Dissertativo-argumentativo",
+      "verso": "Expositivo: apresenta um tema de forma objetiva, sem defender ponto de vista. Argumentativo: defende uma tese com argumentos e conclusão."
+    },
+    {
+      "id": "f4",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "frente": "O que caracteriza o modo injuntivo?",
+      "verso": "Orienta o leitor a executar ações — uso de verbos no imperativo, instruções. Ex.: manuais, receitas, regras de jogo, propagandas."
+    },
+    {
+      "id": "f5",
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "frente": "Texto literário e modos textuais: há exclusividade?",
+      "verso": "Não. Um conto pode ter narração com trechos descritivos e até dissertativos. Os modos se combinam conforme a intenção comunicativa."
+    }
+  ],
+  "estudos": [
+    {
+      "cargo": "Auditor-Fiscal",
+      "nivel": "Superior",
+      "topicos": [
+        {
+          "id": "t1",
+          "titulo": "Narração",
+          "conteudo": "O modo narrativo organiza o texto em torno de uma **sequência de ações** (enredo), com **personagens**, **tempo** e **espaço**.\n\nElementos clássicos:\n\n- **Narrador**: quem conta (personagem, observador ou onisciente).\n- **Enredo**: conflito, clímax, desfecho.\n- **Tempo**: cronológico (linear) ou psicológico (subjetivo).\n- **Espaço**: físico ou psicológico.\n\nGêneros típicos: conto, crônica, romance, novela, fábula. Em prova, a narração costuma aparecer em crônicas e trechos literários."
+        },
+        {
+          "id": "t2",
+          "titulo": "Descrição",
+          "conteudo": "A descrição **retrata** seres, objetos, ambientes ou cenas, com **pausa temporal** — não há progressão de ações.\n\nTipos:\n\n- **Objetiva**: linguagem denotativa, sem juízo de valor (descrição técnica, laudo).\n- **Subjetiva**: linguagem conotativa, com impressões do observador (descrição literária).\n\nRecursos comuns: adjetivação, uso de verbos de estado (ser, estar, parecer), enumeração de características."
+        },
+        {
+          "id": "t3",
+          "titulo": "Dissertação: expositiva x argumentativa",
+          "conteudo": "**Dissertativo-expositivo**: apresenta um tema de forma objetiva, sem defender ponto de vista. Estrutura: introdução (tema), desenvolvimento (informações), conclusão (síntese).\n\n**Dissertativo-argumentativo**: defende uma **tese** com **argumentos** (dados, exemplos, citações, comparações) e chega a uma **conclusão**. É o tipo cobrado na redação do ENEM e em provas discursivas.\n\nDiferença prática em prova: se o enunciado pede 'apresente' ou 'explique', é expositivo; se pede 'defenda' ou 'posicione-se', é argumentativo."
+        },
+        {
+          "id": "t4",
+          "titulo": "Exposição",
+          "conteudo": "O modo expositivo tem como objetivo **informar** o leitor sobre um tema, de forma clara e objetiva.\n\nCaracterísticas:\n\n- Linguagem denotativa e impessoal.\n- Uso de verbos no presente do indicativo.\n- Estruturação lógica (causa, consequência, definição, comparação).\n\nGêneros típicos: verbete, artigo enciclopédico, texto didático, reportagem informativa. Diferencia-se do dissertativo-argumentativo porque **não defende tese** — apenas apresenta o tema."
+        },
+        {
+          "id": "t5",
+          "titulo": "Injunção (instrucional)",
+          "conteudo": "O modo injuntivo **orienta** o leitor a executar ações.\n\nCaracterísticas:\n\n- Verbos no **imperativo** (faça, misture, clique).\n- Sequência de procedimentos ordenados.\n- Linguagem direta e objetiva.\n\nGêneros típicos: receita culinária, manual de instruções, regras de jogo, bula de remédio, propaganda com chamada para ação.\n\nAtenção: a **prescrição** (leis, normas) também tem caráter injuntivo, mas costuma ser tratada como modo **prescritivo** em algumas bancas — fique atento ao enunciado."
+        },
+        {
+          "id": "t6",
+          "titulo": "Combinação de modos textuais",
+          "conteudo": "Os modos **não são exclusivos** — um mesmo texto pode combinar vários, conforme a intenção comunicativa.\n\nExemplo: uma **notícia** pode ter:\n\n- Trecho **narrativo**: 'O acidente aconteceu na manhã de ontem...'\n- Trecho **descritivo**: 'A via ficou interditada por cerca de 3 km...'\n- Trecho **expositivo**: 'Segundo a polícia, a causa provável foi...'\n\nEm prova, a banca costuma pedir o modo **predominante**, não exclusivo. Leia o enunciado com atenção: 'predominantemente', 'principalmente', 'sobretudo'."
+        },
+        {
+          "id": "t7",
+          "titulo": "Tipos textuais x gêneros textuais",
+          "conteudo": "**Tipos textuais** (modos): narração, descrição, dissertação, exposição, injunção — são **estruturas linguísticas** universais, em número limitado.\n\n**Gêneros textuais**: realizações concretas e historicamente situadas — notícia, e-mail, crônica, receita, editorial, reportagem, bula, carta, post de rede social. São **inúmeros** e surgem conforme a necessidade comunicativa.\n\nRelação: um **gênero** pode mobilizar mais de um **tipo**. Uma crônica (gênero) pode ser predominantemente narrativa com trechos descritivos (tipos)."
+        }
+      ]
+    }
+  ]
+}
