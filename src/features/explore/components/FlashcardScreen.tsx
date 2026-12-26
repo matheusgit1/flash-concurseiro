@@ -1,21 +1,21 @@
 import { ScrollView, Text, TouchableOpacity } from "react-native";
 import { usePalette } from "@/hooks/use-palette";
-import type { Pergunta } from "@/types";
+import type { Flashcard } from "@/types";
 import { exploreStyles as styles } from "./explore.styles";
 
 type FlashcardScreenProps = {
-  pergunta: Pergunta;
+  flashcard: Flashcard;
   indice: number;
-  totalPerguntas: number;
+  totalFlashcards: number;
   mostrarResposta: boolean;
   onMostrarResposta: () => void;
   onProximo: () => void;
 };
 
 export const FlashcardScreen = ({
-  pergunta,
+  flashcard,
   indice,
-  totalPerguntas,
+  totalFlashcards,
   mostrarResposta,
   onMostrarResposta,
   onProximo,
@@ -25,13 +25,13 @@ export const FlashcardScreen = ({
   return (
     <ScrollView style={{ backgroundColor: palette.background }} contentContainerStyle={styles.container}>
       <Text style={[styles.progresso, { color: palette.textSecondary }]}>
-        Flashcard {indice + 1} / {totalPerguntas}
+        Flashcard {indice + 1} / {totalFlashcards}
       </Text>
-      <Text style={[styles.enunciado, { color: palette.text }]}>{pergunta.enunciado}</Text>
+      <Text style={[styles.enunciado, { color: palette.text }]}>{flashcard.frente}</Text>
 
       {mostrarResposta ? (
         <Text style={[styles.resposta, { color: palette.success }]}>
-          Resposta: {pergunta.respostaCorreta}) {pergunta.alternativas[pergunta.respostaCorreta]}
+          Resposta: {flashcard.verso}
         </Text>
       ) : (
         <TouchableOpacity

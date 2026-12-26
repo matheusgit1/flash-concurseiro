@@ -1,6 +1,6 @@
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '../firebase/config';
-import { Concurso, Pergunta } from '../types';
+import { Concurso, Flashcard, Pergunta } from '../types';
 
 export const getConcursos = async (): Promise<Concurso[]> => {
   const q = query(collection(db, 'concursos'));
@@ -32,4 +32,17 @@ export const listarPerguntasDoConcurso = async (concursoId: string): Promise<Per
   const q = query(collection(db, 'perguntas'), where('concursoId', '==', concursoId));
   const snapshot = await getDocs(q);
   return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Pergunta));
+};
+
+export const listarFlashcardsPorConcursoECargo = async (
+  concursoId: string,
+  cargo: string
+): Promise<Flashcard[]> => {
+  const q = query(
+    collection(db, 'flashcards'),
+    where('concursoId', '==', concursoId),
+    where('cargo', '==', cargo)
+  );
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Flashcard));
 };

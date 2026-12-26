@@ -1,5 +1,6 @@
 // src/app/estudos.tsx
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import Markdown, { type MarkdownStyleMap } from "@ronradtke/react-native-markdown-display";
 import { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -11,7 +12,6 @@ import {
   View
 } from "react-native";
 import { Colors, Fonts, Spacing } from "../constants/theme";
-// import { Estudo, TopicoEstudo } from "../types/database";
 import { Estudo, TopicoEstudo } from "@/types";
 import { filtrarEstudos, listarEstudosDoConcurso } from "../services/estudoService";
 
@@ -21,9 +21,64 @@ export default function EstudosScreen() {
   const { concursoId, cargo, nivel } = useLocalSearchParams<{
     concursoId: string; cargo?: string; nivel?: string;
   }>();
-  const router = useRouter();
   const scheme = useColorScheme() ?? "light";
   const palette = Colors[scheme];
+
+  const markdownStyles = useMemo<MarkdownStyleMap>(
+    () => ({
+      body: {
+        color: palette.text,
+        fontSize: 15,
+        lineHeight: 24,
+        fontFamily: Fonts?.sans,
+      },
+      heading1: { color: palette.text, fontSize: 24, fontWeight: "700", marginBottom: Spacing.two },
+      heading2: { color: palette.text, fontSize: 20, fontWeight: "700", marginBottom: Spacing.two },
+      heading3: { color: palette.text, fontSize: 17, fontWeight: "700", marginBottom: Spacing.two },
+      paragraph: { marginBottom: Spacing.two },
+      strong: { fontWeight: "700" },
+      em: { fontStyle: "italic" },
+      link: { color: palette.primary },
+      blockquote: {
+        backgroundColor: palette.backgroundElement,
+        borderLeftColor: palette.backgroundSelected,
+        borderLeftWidth: 3,
+        paddingHorizontal: Spacing.two,
+        marginBottom: Spacing.two,
+      },
+      bullet_list: { marginBottom: Spacing.two },
+      ordered_list: { marginBottom: Spacing.two },
+      list_item: { marginBottom: Spacing.one },
+      bullet_list_icon: { color: palette.textSecondary },
+      ordered_list_icon: { color: palette.textSecondary },
+      code_inline: {
+        backgroundColor: palette.backgroundElement,
+        color: palette.text,
+        borderRadius: 4,
+        paddingHorizontal: Spacing.one,
+      },
+      code_block: {
+        backgroundColor: palette.backgroundElement,
+        color: palette.text,
+        borderColor: palette.backgroundSelected,
+        borderRadius: 8,
+      },
+      fence: {
+        backgroundColor: palette.backgroundElement,
+        borderColor: palette.backgroundSelected,
+        borderRadius: 8,
+        overflow: "hidden",
+      },
+      fence_code: { backgroundColor: palette.backgroundElement, color: palette.text },
+      fence_token: { color: palette.text },
+      table: { borderColor: palette.backgroundSelected },
+      th: { color: palette.text },
+      td: { color: palette.text },
+      tr: { borderBottomColor: palette.backgroundSelected },
+      hr: { backgroundColor: palette.backgroundSelected },
+    }),
+    [palette]
+  );
 
   const [estudos, setEstudos] = useState<Estudo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -34,7 +89,6 @@ export default function EstudosScreen() {
 
   useEffect(() => {
     if (!concursoId) return;
-    setLoading(true);
     listarEstudosDoConcurso(concursoId)
       .then((todos) => setEstudos(filtrarEstudos(todos, cargo, nivel)))
       .catch((e) => console.error("Erro ao carregar estudos:", e))
@@ -139,9 +193,9 @@ export default function EstudosScreen() {
           <Text style={{ color: palette.textSecondary }}>← {temaSel?.tema}</Text>
         </TouchableOpacity>
         <Text style={[styles.title, { color: palette.text }]}>{topicoSel.titulo}</Text>
-        <Text style={[styles.conteudo, { color: palette.text }]}>
+        <Markdown colorScheme={scheme === "dark" ? "dark" : "light"} style={markdownStyles}>
           {topicoSel.conteudo}
-        </Text>
+        </Markdown>
       </ScrollView>
     );
   }
@@ -156,5 +210,4 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, fontWeight: "bold", marginBottom: Spacing.three, fontFamily: Fonts?.sans },
   card: { padding: Spacing.three, borderRadius: 12, marginBottom: Spacing.two },
   cardTitle: { fontSize: 16, fontWeight: "600", fontFamily: Fonts?.sans },
-  conteudo: { fontSize: 15, lineHeight: 24, fontFamily: Fonts?.sans },
 });

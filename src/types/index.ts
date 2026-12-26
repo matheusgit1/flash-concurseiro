@@ -20,6 +20,19 @@ export interface Pergunta {
   explicacao?: string;
 }
 
+export interface Flashcard {
+  id: string;
+  concursoId: string;
+  cargo: string;
+  nivel: string;
+  disciplina: string;
+  materia: string;
+  frente: string;
+  verso: string;
+}
+
+
+
 export interface RespostaUsuario {
   id: string;              // gerado local (timestamp + random)
   perguntaId: string;

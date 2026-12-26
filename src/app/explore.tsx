@@ -9,6 +9,7 @@ export default function Explore() {
   const { concursoId } = useLocalSearchParams<{ concursoId: string }>();
   const session = useExploreSession(concursoId);
   const perguntaAtual = session.perguntas[session.indice];
+  const flashcardAtual = session.flashcards[session.indice];
 
   if (session.modo === "menu") {
     return (
@@ -39,12 +40,12 @@ export default function Explore() {
     );
   }
 
-  if (session.modo === "flashcard" && perguntaAtual) {
+  if (session.modo === "flashcard" && flashcardAtual) {
     return (
       <FlashcardScreen
-        pergunta={perguntaAtual}
+        flashcard={flashcardAtual}
         indice={session.indice}
-        totalPerguntas={session.perguntas.length}
+        totalFlashcards={session.flashcards.length}
         mostrarResposta={session.mostrarRespostaFlash}
         onMostrarResposta={() => session.setMostrarRespostaFlash(true)}
         onProximo={session.proximoFlashcard}
