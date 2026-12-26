@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Alert } from "react-native";
 import { buscarConcursoPorId, listarFlashcardsPorConcursoECargo, listarPerguntasDoConcurso } from "@/services/firestoreService";
 import type { Flashcard, Pergunta, RespostaUsuario } from "@/types";
-import { exportarRelatorioPdf } from "../services/reportPdfService";
+import { gerarRelatorioPdfArquivo } from "../services/reportPdfService";
 import { embaralhar } from "../utils/embaralhar";
 import { calcularRelatorio } from "../utils/relatorio";
 import type { ExploreMode } from "../types";
@@ -122,13 +122,12 @@ export const useExploreSession = (concursoId?: string) => {
 
   const relatorio = calcularRelatorio(respostas);
 
-  const baixarRelatorio = async () => {
-    await exportarRelatorioPdf({
+  const gerarRelatorioPdf = () =>
+    gerarRelatorioPdfArquivo({
       relatorio,
       concursoId,
       cargoSelecionado,
     });
-  };
 
   return {
     cargos,
@@ -150,6 +149,6 @@ export const useExploreSession = (concursoId?: string) => {
     proximoFlashcard,
     irParaRelatorio,
     voltarParaMenu,
-    baixarRelatorio,
+    gerarRelatorioPdf,
   };
 };

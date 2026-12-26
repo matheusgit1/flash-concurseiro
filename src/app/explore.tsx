@@ -57,7 +57,7 @@ export default function Explore() {
     return (
       <ReportScreen
         relatorio={session.relatorio}
-        onBaixarRelatorio={session.baixarRelatorio}
+        onGerarRelatorioPdf={session.gerarRelatorioPdf}
         onVoltarParaMenu={session.voltarParaMenu}
       />
     );

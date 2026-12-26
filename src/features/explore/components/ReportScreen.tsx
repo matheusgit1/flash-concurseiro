@@ -1,28 +1,47 @@
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import type { File } from "expo-file-system";
+import { useState } from "react";
+import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import type { RelatorioQuiz } from "@/types";
 import { usePalette } from "@/hooks/use-palette";
 import { corTaxa } from "../utils/relatorio";
 import { exploreStyles as styles } from "./explore.styles";
+import { ReportPdfModal } from "./ReportPdfModal";
 
 type ReportScreenProps = {
   relatorio: RelatorioQuiz;
-  onBaixarRelatorio: () => void;
+  onGerarRelatorioPdf: () => Promise<File>;
   onVoltarParaMenu: () => void;
 };
 
 export const ReportScreen = ({
   relatorio,
-  onBaixarRelatorio,
+  onGerarRelatorioPdf,
   onVoltarParaMenu,
 }: ReportScreenProps) => {
   const palette = usePalette();
+  const [arquivoPdf, setArquivoPdf] = useState<File | null>(null);
+  const [gerandoPdf, setGerandoPdf] = useState(false);
   const secoes = [
     { titulo: "Por disciplina", dados: relatorio.porNatureza },
     { titulo: "Por matéria", dados: relatorio.porMateria ?? {} },
   ];
 
+  const gerarPdf = async () => {
+    if (gerandoPdf) return;
+    setGerandoPdf(true);
+    try {
+      setArquivoPdf(await onGerarRelatorioPdf());
+    } catch (e) {
+      console.error("Erro ao gerar PDF:", e);
+      Alert.alert("Erro", "Não foi possível gerar o PDF.");
+    } finally {
+      setGerandoPdf(false);
+    }
+  };
+
   return (
-    <ScrollView style={{ backgroundColor: palette.background }} contentContainerStyle={styles.container}>
+    <>
+      <ScrollView style={{ backgroundColor: palette.background }} contentContainerStyle={styles.container}>
       <Text style={[styles.title, { color: palette.text }]}>Relatório</Text>
       <Text style={{ color: palette.text }}>
         Total: {relatorio.total} · Acertos: {relatorio.acertos} · Erros: {relatorio.erros} ·{" "}
@@ -51,16 +70,27 @@ export const ReportScreen = ({
       ))}
 
       <TouchableOpacity
-        style={[styles.startBtn, { backgroundColor: palette.primary }]}
-        onPress={onBaixarRelatorio}
+        disabled={gerandoPdf}
+        style={[
+          styles.startBtn,
+          { backgroundColor: palette.primary, opacity: gerandoPdf ? 0.6 : 1 },
+        ]}
+        onPress={() => void gerarPdf()}
       >
-        <Text style={[styles.startBtnText, { color: palette.onPrimary }]}>
-          📄 Baixar Relatório (PDF)
-        </Text>
+        {gerandoPdf ? (
+          <ActivityIndicator color={palette.onPrimary} />
+        ) : (
+          <Text style={[styles.startBtnText, { color: palette.onPrimary }]}>
+            📄 Gerar Relatório (PDF)
+          </Text>
+        )}
       </TouchableOpacity>
       <TouchableOpacity style={styles.finishBtn} onPress={onVoltarParaMenu}>
         <Text style={{ color: palette.textSecondary }}>Voltar ao menu</Text>
       </TouchableOpacity>
-    </ScrollView>
+      </ScrollView>
+
+      <ReportPdfModal arquivo={arquivoPdf} onClose={() => setArquivoPdf(null)} />
+    </>
   );
 };
