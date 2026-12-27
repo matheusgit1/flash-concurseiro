@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Alert } from "react-native";
 import { buscarConcursoPorId, listarFlashcardsPorConcursoECargo, listarPerguntasDoConcurso } from "@/services/firestoreService";
 import type { Flashcard, Pergunta, RespostaUsuario } from "@/types";
@@ -22,7 +22,9 @@ export const useExploreSession = (concursoId?: string) => {
   const [respostas, setRespostas] = useState<RespostaUsuario[]>([]);
   const [mostrarRespostaFlash, setMostrarRespostaFlash] = useState(false);
 
-  const [nivelSelecionado] = useState<string>("");
+  const [nivelSelecionado, setNivelSelecionado] = useState<string>("");
+  const [disciplinaSelecionada, setDisciplinaSelecionada] = useState<string>("");
+  const [materiaSelecionada, setMateriaSelecionada] = useState<string>("");
 
   useEffect(() => {
     if (!concursoId) return;
@@ -39,6 +41,65 @@ export const useExploreSession = (concursoId?: string) => {
       })
       .catch((e) => console.error("Erro ao carregar:", e));
   }, [concursoId]);
+
+  const niveisDoCargo = useMemo(
+    () =>
+      Array.from(
+        new Set(perguntasBase.filter((p) => p.cargo === cargoSelecionado).map((p) => p.nivel))
+      ),
+    [perguntasBase, cargoSelecionado]
+  );
+
+  const disciplinasDoCargo = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          perguntasBase
+            .filter(
+              (p) =>
+                p.cargo === cargoSelecionado &&
+                (!nivelSelecionado || p.nivel === nivelSelecionado)
+            )
+            .map((p) => p.disciplina)
+        )
+      ),
+    [perguntasBase, cargoSelecionado, nivelSelecionado]
+  );
+
+  const materiasDaSelecao = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          perguntasBase
+            .filter(
+              (p) =>
+                p.cargo === cargoSelecionado &&
+                p.disciplina === disciplinaSelecionada &&
+                (!nivelSelecionado || p.nivel === nivelSelecionado)
+            )
+            .map((p) => p.materia)
+        )
+      ),
+    [perguntasBase, cargoSelecionado, disciplinaSelecionada, nivelSelecionado]
+  );
+
+  const selecionarCargo = (cargo: string) => {
+    setCargoSelecionado(cargo);
+    setNivelSelecionado("");
+    setDisciplinaSelecionada("");
+    setMateriaSelecionada("");
+  };
+
+  const selecionarNivel = (nivel: string) =>
+    setNivelSelecionado((prev) => (prev === nivel ? "" : nivel));
+
+  const selecionarDisciplina = (disciplina: string) => {
+    setDisciplinaSelecionada((prev) => (prev === disciplina ? "" : disciplina));
+    setMateriaSelecionada("");
+  };
+
+  const selecionarMateria = (materia: string) =>
+    setMateriaSelecionada((prev) => (prev === materia ? "" : materia));
 
   const iniciarFlashcards = async (cargo: string) => {
     if (!concursoId) return;
@@ -60,6 +121,31 @@ export const useExploreSession = (concursoId?: string) => {
     }
   };
 
+  const iniciarQuiz = (filtro?: {
+    nivel?: string;
+    disciplina?: string;
+    materia?: string;
+  }) => {
+    const filtradas = perguntasBase.filter(
+      (p) =>
+        p.cargo === cargoSelecionado &&
+        (!filtro?.nivel || p.nivel === filtro.nivel) &&
+        (!filtro?.disciplina || p.disciplina === filtro.disciplina) &&
+        (!filtro?.materia || p.materia === filtro.materia)
+    );
+    if (filtradas.length === 0) {
+      Alert.alert("Nenhuma pergunta para esse filtro");
+      return;
+    }
+    setPerguntas(embaralhar(filtradas));
+    setIndice(0);
+    setRespostas([]);
+    setSelecionada(null);
+    setRespondida(false);
+    setMostrarRespostaFlash(false);
+    setModo("quiz");
+  };
+
   const iniciar = (tipo: "quiz" | "flashcard") => {
     if (!cargoSelecionado) {
       Alert.alert("Selecione um cargo");
@@ -69,18 +155,23 @@ export const useExploreSession = (concursoId?: string) => {
       void iniciarFlashcards(cargoSelecionado);
       return;
     }
-    const filtradas = perguntasBase.filter((p) => p.cargo === cargoSelecionado);
-    if (filtradas.length === 0) {
-      Alert.alert("Nenhuma pergunta para esse cargo");
+    iniciarQuiz();
+  };
+
+  const iniciarQuizPorDisciplina = () => {
+    if (!cargoSelecionado) {
+      Alert.alert("Selecione um cargo");
       return;
     }
-    setPerguntas(embaralhar(filtradas));
-    setIndice(0);
-    setRespostas([]);
-    setSelecionada(null);
-    setRespondida(false);
-    setMostrarRespostaFlash(false);
-    setModo(tipo);
+    if (!disciplinaSelecionada) {
+      Alert.alert("Selecione uma disciplina");
+      return;
+    }
+    iniciarQuiz({
+      nivel: nivelSelecionado || undefined,
+      disciplina: disciplinaSelecionada,
+      materia: materiaSelecionada || undefined,
+    });
   };
 
   const responderQuiz = (pergunta: Pergunta, letra: string) => {
@@ -132,8 +223,16 @@ export const useExploreSession = (concursoId?: string) => {
   return {
     cargos,
     cargoSelecionado,
-    setCargoSelecionado,
+    setCargoSelecionado: selecionarCargo,
     nivelSelecionado,
+    setNivelSelecionado: selecionarNivel,
+    disciplinaSelecionada,
+    setDisciplinaSelecionada: selecionarDisciplina,
+    materiaSelecionada,
+    setMateriaSelecionada: selecionarMateria,
+    niveisDoCargo,
+    disciplinasDoCargo,
+    materiasDaSelecao,
     perguntas,
     flashcards,
     indice,
@@ -144,6 +243,7 @@ export const useExploreSession = (concursoId?: string) => {
     setMostrarRespostaFlash,
     relatorio,
     iniciar,
+    iniciarQuizPorDisciplina,
     responderQuiz,
     proxima,
     proximoFlashcard,

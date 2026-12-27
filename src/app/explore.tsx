@@ -17,9 +17,18 @@ export default function Explore() {
         concursoId={concursoId}
         cargos={session.cargos}
         cargoSelecionado={session.cargoSelecionado}
-        nivelSelecionado={session.nivelSelecionado}
         onSelectCargo={session.setCargoSelecionado}
+        nivelSelecionado={session.nivelSelecionado}
+        niveisDoCargo={session.niveisDoCargo}
+        disciplinaSelecionada={session.disciplinaSelecionada}
+        disciplinasDoCargo={session.disciplinasDoCargo}
+        materiaSelecionada={session.materiaSelecionada}
+        materiasDaSelecao={session.materiasDaSelecao}
+        onSelectNivel={session.setNivelSelecionado}
+        onSelectDisciplina={session.setDisciplinaSelecionada}
+        onSelectMateria={session.setMateriaSelecionada}
         onStartQuiz={() => session.iniciar("quiz")}
+        onStartQuizPorDisciplina={session.iniciarQuizPorDisciplina}
         onStartFlashcards={() => session.iniciar("flashcard")}
       />
     );
