@@ -12,9 +12,9 @@ export default function Layout() {
             fontWeight: 'bold',
           },
         }}>
-        <Stack.Screen name="index" options={{ title: 'Concursos Disponiveis' }} />
-        <Stack.Screen name="explore" options={{ title: 'Quiz' }} />
-        <Stack.Screen name="estudos" options={{ title: 'Estudos avulsos' }} />
+        <Stack.Screen name="index" options={{ title: 'Concursos Disponiveis', header: () => null }} />
+        <Stack.Screen name="explore" options={{ title: 'Quiz', header: () => null }} />
+        <Stack.Screen name="estudos" options={{ title: 'Estudos avulsos', header: () => null }} />
       </Stack>
     </ThemeProvider>
   );
